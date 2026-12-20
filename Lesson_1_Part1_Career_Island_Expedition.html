@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7B Unit 5 · Lesson 1 (Part 1) · Career Island Expedition</title>
+<style>
+:root{
+  --bg:#fdf8f5;--card:#ffffff;--ink:#232030;--mut:#645e78;
+  --bd:#e8dff5;--pri:#6c5ce7;--pri2:#4834d4;--mint:#00b894;
+  --peach:#ff7675;--sun:#fdcb6e;--sky:#0984e3;--ok:#1e9e63;--bad:#d63b57;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(circle at top right,#fff0e6 0%,#f5f0ff 52%,#e8f7f5 100%);
+  color:var(--ink);font-family:"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+  padding:12px;max-width:1040px;margin-inline:auto;
+}
+.topbar{
+  background:linear-gradient(135deg,#6c5ce7,#a29bfe 55%,#ff9ff3);
+  color:#fff;border-radius:22px;padding:16px 20px;margin-bottom:12px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  box-shadow:0 10px 26px rgba(108,92,231,.2);
+}
+.topbar h1{margin:0 0 4px;font-size:21px}
+.topbar p{margin:0;font-size:13px;opacity:.96}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:rgba(255,255,255,.22);padding:7px 13px;border-radius:999px;font-weight:700;font-size:13px}
+.progress-wrap{background:#fff;border:1.5px solid var(--bd);border-radius:999px;height:14px;overflow:hidden;margin-bottom:12px;padding:2px}
+.progress-bar{height:100%;width:20%;background:linear-gradient(90deg,#00b894,#6c5ce7,#ff7675);border-radius:999px;transition:.35s}
+.smart-bar{
+  background:#fff;border:1.5px solid var(--bd);border-radius:18px;padding:10px 14px;
+  margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.smart-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{
+  background:var(--pri);color:#fff;border:0;border-radius:12px;padding:9px 14px;
+  font-weight:700;font-size:13px;cursor:pointer;transition:.15s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:10px}
+.btn.mint{background:var(--mint)}
+.btn.peach{background:var(--peach)}
+.btn.sky{background:var(--sky)}
+.btn.sec{background:#f1edff;color:var(--pri2);border:1px solid #d5c9ff}
+.stages{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.stage-tab{
+  background:#fff;color:var(--ink);border:1.5px solid var(--bd);border-radius:999px;
+  padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;
+}
+.stage-tab.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.panel{display:none;background:var(--card);border:1.5px solid var(--bd);border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(50,35,100,.06)}
+.panel.active{display:block}
+.stage-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px dashed var(--bd);padding-bottom:12px;margin-bottom:16px}
+.stage-head h2{margin:0;font-size:19px;color:var(--pri2)}
+.badge{background:#fff4e6;color:#c95b00;border:1px solid #ffd8a8;padding:5px 12px;border-radius:999px;font-weight:700;font-size:12.5px}
+.grid-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
+.job-tile{
+  background:#faf8ff;border:2px solid var(--bd);border-radius:16px;padding:12px;
+  cursor:pointer;transition:.15s;text-align:left;
+}
+.job-tile:hover{border-color:var(--pri);transform:translateY(-2px)}
+.job-tile.found{background:#e7fbf4;border-color:var(--ok)}
+.job-tile .emo{font-size:28px;display:block;margin-bottom:4px}
+.job-tile .name{font-weight:700;font-size:14.5px;color:var(--ink)}
+.job-tile .clue{font-size:12px;color:var(--mut);margin-top:4px;display:none}
+.job-tile.found .clue{display:block}
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:650px){.match-board{grid-template-columns:1fr}}
+.slot{background:#f7f5ff;border:2px dashed #b8a9ff;border-radius:14px;padding:10px;min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chip{background:#fff;border:2px solid var(--pri);color:var(--pri2);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:13px}
+.chip.selected{background:var(--pri);color:#fff}
+.chip.matched{background:#e7fbf4;border-color:var(--ok);color:#0f6b40;pointer-events:none}
+.feedback{margin-top:12px;padding:11px 14px;border-radius:14px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#e7fbf4;color:#0f6b40;border:1px solid #8ce0b8}
+.feedback.bad{background:#fff0f3;color:#a61b36;border:1px solid #ffb3c1}
+.team-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.team-card{background:#faf8ff;border:1.5px solid var(--bd);border-radius:16px;padding:12px;text-align:center}
+.modal-backdrop{position:fixed;inset:0;background:rgba(24,18,48,.52);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:20px;max-width:440px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>🏝️ Career Island Expedition — 7B Unit 5 · Lesson 1 (Part 1)</h1>
+    <p>Vocabulary: Jobs &amp; WOW! Blog · Max 30 min · Smartboard Ready · T. Badria Alfalahi</p>
+  </div>
+  <div class="hud">
+    <div class="pill" id="scoreHud">⭐ Score: 0</div>
+    <div class="pill" id="starsHud">🌟 Stars: 0 / 12</div>
+    <div class="pill" id="timerHud">⏱ 25:00</div>
+  </div>
+</div>
+
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="smart-bar">
+  <div class="smart-group">
+    <button type="button" class="btn sm sky" id="namePickerBtn">🎲 Name Picker</button>
+    <button type="button" class="btn sm peach" id="mysteryBtn">🎁 Mystery Student</button>
+    <button type="button" class="btn sm mint" id="randQBtn">❓ Random Q</button>
+    <button type="button" class="btn sm sec" id="timerToggleBtn">▶ Timer</button>
+  </div>
+  <div class="smart-group">
+    <button type="button" class="btn sm sec" id="soundBtn">🔊 Sound: ON</button>
+    <button type="button" class="btn sm sec" id="resetBtn">↺ Reset</button>
+  </div>
+</div>
+
+<div class="stages" role="tablist">
+  <button type="button" class="stage-tab active" data-panel="p1">1. Warm-up (3m)</button>
+  <button type="button" class="stage-tab" data-panel="p2">2. Presentation (6m)</button>
+  <button type="button" class="stage-tab" data-panel="p3">3. Practice (12m)</button>
+  <button type="button" class="stage-tab" data-panel="p4">4. Assessment (6m)</button>
+  <button type="button" class="stage-tab" data-panel="p5">5. Conclusion (3m)</button>
+</div>
+
+<!-- 1. Warm-up -->
+<section id="p1" class="panel active">
+  <div class="stage-head">
+    <h2>🔥 Warm-up: Island Vote &amp; WOW! Welcome</h2>
+    <span class="badge">⏱ 3 min · Objective: Talk about jobs</span>
+  </div>
+  <p>Click a job island to vote for the most popular job in class, then answer the <strong>WOW! question</strong> aloud in pairs.</p>
+  <div class="grid-jobs" id="voteGrid"></div>
+  <div class="feedback" id="fb1"></div>
+</section>
+
+<!-- 2. Presentation -->
+<section id="p2" class="panel">
+  <div class="stage-head">
+    <h2>🗺️ Presentation: Discover the 12 Job Treasures (Audio 5.1)</h2>
+    <span class="badge">⏱ 6 min · Objective: Match &amp; pronounce 12 jobs</span>
+  </div>
+  <p>Tap each island card to reveal its clue, hear its pronunciation (Web Speech / Chime), and collect stars for your expedition.</p>
+  <div class="grid-jobs" id="discoverGrid"></div>
+  <div class="feedback" id="fb2"></div>
+</section>
+
+<!-- 3. Practice / Application -->
+<section id="p3" class="panel">
+  <div class="stage-head">
+    <h2>🧩 Practice: WOW! Blog Clue Match &amp; Guessing Game</h2>
+    <span class="badge">⏱ 12 min · Objective: Read WOW! Blog &amp; play guessing game</span>
+  </div>
+  <p><strong>Part A — Treasure Match:</strong> Select a job chip on the left, then click its matching clue slot on the right.</p>
+  <div class="match-board">
+    <div id="chipCol"></div>
+    <div id="slotCol"></div>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn mint" id="checkMatchBtn">Check Treasure Match</button>
+    <button type="button" class="btn sec" id="hintMatchBtn">💡 Hint</button>
+  </div>
+  <div class="feedback" id="fb3"></div>
+</section>
+
+<!-- 4. Assessment / Evaluation -->
+<section id="p4" class="panel">
+  <div class="stage-head">
+    <h2>🏆 Assessment: Final Island Checkpoint</h2>
+    <span class="badge">⏱ 6 min · Objective: Verify job meanings &amp; spelling</span>
+  </div>
+  <div id="assessBox"></div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn" id="submitAssessBtn">Submit Checkpoint</button>
+    <button type="button" class="btn sec" id="replayAssessBtn">Replay Checkpoint</button>
+  </div>
+  <div class="feedback" id="fb4"></div>
+</section>
+
+<!-- 5. Lesson Conclusion -->
+<section id="p5" class="panel">
+  <div class="stage-head">
+    <h2>🌟 Lesson Conclusion: Word Wall &amp; Team Scoreboard</h2>
+    <span class="badge">⏱ 3 min · Objective: Consolidate &amp; celebrate</span>
+  </div>
+  <p>Place the 12 job treasures onto the classroom Word Wall and award team points for volunteer guessing pairs.</p>
+  <div class="team-box">
+    <div class="team-card">
+      <h3>Team Pearl (7/3–7/4)</h3>
+      <div style="font-size:28px;font-weight:700;color:var(--pri)" id="teamA">0</div>
+      <button type="button" class="btn sm mint" onclick="window.addTeam('A',10)">+10 pts</button>
+    </div>
+    <div class="team-card">
+      <h3>Team Coral (7/5)</h3>
+      <div style="font-size:28px;font-weight:700;color:var(--peach)" id="teamB">0</div>
+      <button type="button" class="btn sm peach" onclick="window.addTeam('B',10)">+10 pts</button>
+    </div>
+  </div>
+  <div class="feedback show ok" id="summaryCard" style="margin-top:14px"></div>
+</section>
+
+<div class="modal-backdrop" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle" style="margin-top:0">Smartboard Tool</h3>
+    <p id="modalBody" style="font-size:15px;line-height:1.6"></p>
+    <button type="button" class="btn" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const JOBS = [
+    {n:"hairdresser", e:"✂️", c:"Cuts and styles people's hair."},
+    {n:"manager", e:"📋", c:"Organises a team or business."},
+    {n:"dentist", e:"🦷", c:"Looks after teeth and oral health."},
+    {n:"game designer", e:"🎮", c:"Creates video games and levels."},
+    {n:"inventor", e:"💡", c:"Designs new machines or gadgets."},
+    {n:"architect", e:"🏛️", c:"Plans and designs buildings."},
+    {n:"novelist", e:"📖", c:"Writes long fictional books."},
+    {n:"graphic designer", e:"🎨", c:"Makes logos, posters and digital art."},
+    {n:"electric vehicle technician", e:"🔋", c:"Repairs electric cars and batteries."},
+    {n:"diver", e:"🤿", c:"Works underwater with breathing gear."},
+    {n:"professional footballer", e:"⚽", c:"Plays football as a career."},
+    {n:"journalist", e:"🎤", c:"Reports news for media or blogs."}
+  ];
+
+  const STATE_KEY = "noor_u5_l1p1_expedition_v1";
+  let state = {score:0, stars:0, found:[], teamA:0, teamB:0, sec:1500, running:false, sound:true, stage:0};
+  try{ const saved = JSON.parse(localStorage.getItem(STATE_KEY)); if(saved) state = Object.assign(state, saved); }catch(e){}
+
+  function save(){ try{ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }catch(e){} }
+  function beep(freq=660, dur=0.14){
+    if(!state.sound) return;
+    try{
+      const ctx = new (window.AudioContext||window.webkitAudioContext)();
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.frequency.value = freq; g.gain.value = 0.08;
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+dur);
+    }catch(e){}
+  }
+  function speak(txt){
+    try{ if("speechSynthesis" in window){ const u = new SpeechSynthesisUtterance(txt); u.lang="en-GB"; speechSynthesis.speak(u);} }catch(e){}
+  }
+  function showFb(id, ok, msg){
+    const el = document.getElementById(id);
+    el.className = "feedback show " + (ok ? "ok" : "bad");
+    el.textContent = msg;
+  }
+  function updateHud(){
+    document.getElementById("scoreHud").textContent = "⭐ Score: " + state.score;
+    document.getElementById("starsHud").textContent = "🌟 Stars: " + state.stars + " / 12";
+    const m = String(Math.floor(state.sec/60)).padStart(2,"0");
+    const s = String(state.sec%60).padStart(2,"0");
+    document.getElementById("timerHud").textContent = "⏱ " + m + ":" + s;
+    document.getElementById("teamA").textContent = state.teamA;
+    document.getElementById("teamB").textContent = state.teamB;
+    document.getElementById("progressBar").style.width = ((state.stage+1)*20) + "%";
+    document.getElementById("summaryCard").textContent =
+      `Amazing! Expedition Score: ${state.score} · Treasures Discovered: ${state.stars}/12 · Team Pearl: ${state.teamA} · Team Coral: ${state.teamB}`;
+    save();
+  }
+
+  // Tabs
+  const panels = ["p1","p2","p3","p4","p5"];
+  document.querySelectorAll(".stage-tab").forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      state.stage = idx;
+      document.querySelectorAll(".stage-tab").forEach(t => t.classList.remove("active"));
+      panels.forEach(id => document.getElementById(id).classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(panels[idx]).classList.add("active");
+      updateHud();
+    });
+  });
+
+  // 1. Warm-up vote
+  const voteGrid = document.getElementById("voteGrid");
+  const votes = {};
+  JOBS.slice(0,6).forEach(j => {
+    votes[j.n] = 0;
+    const btn = document.createElement("button");
+    btn.type="button"; btn.className="job-tile";
+    btn.innerHTML = `<span class="emo">${j.e}</span><div class="name">${j.n}</div><div class="clue" style="display:block">Votes: <b id="v_${j.n.replace(/\s+/g,'_')}">0</b></div>`;
+    btn.addEventListener("click", () => {
+      votes[j.n]++; state.score += 5; beep(740);
+      document.getElementById("v_"+j.n.replace(/\s+/g,'_')).textContent = votes[j.n];
+      showFb("fb1", true, `Brilliant! Vote recorded for ${j.n}. WOW! Question: Which job would you like to try?`);
+      updateHud();
+    });
+    voteGrid.appendChild(btn);
+  });
+
+  // 2. Presentation discovery
+  const discGrid = document.getElementById("discoverGrid");
+  JOBS.forEach(j => {
+    const btn = document.createElement("button");
+    btn.type="button";
+    btn.className="job-tile" + (state.found.includes(j.n) ? " found" : "");
+    btn.innerHTML = `<span class="emo">${j.e}</span><div class="name">${j.n}</div><div class="clue">${j.c}</div>`;
+    btn.addEventListener("click", () => {
+      speak(j.n); beep(880);
+      if(!state.found.includes(j.n)){
+        state.found.push(j.n); state.stars = state.found.length; state.score += 10;
+        btn.classList.add("found");
+      }
+      showFb("fb2", true, `You’re a Superstar! ${j.n}: ${j.c}`);
+      updateHud();
+    });
+    discGrid.appendChild(btn);
+  });
+
+  // 3. Practice match
+  const sample = JOBS.slice(0,5);
+  let selectedChip = null;
+  const assignments = {};
+  const chipCol = document.getElementById("chipCol");
+  const slotCol = document.getElementById("slotCol");
+  sample.forEach(j => {
+    const ch = document.createElement("button");
+    ch.type="button"; ch.className="chip"; ch.style.margin="0 6px 8px 0"; ch.textContent = j.e + " " + j.n;
+    ch.dataset.job = j.n;
+    ch.addEventListener("click", () => {
+      document.querySelectorAll("#chipCol .chip").forEach(c => c.classList.remove("selected"));
+      ch.classList.add("selected"); selectedChip = j.n;
+    });
+    chipCol.appendChild(ch);
+
+    const sl = document.createElement("div");
+    sl.className="slot"; sl.dataset.ans = j.n;
+    sl.innerHTML = `<span>${j.c}</span><strong class="picked" style="color:var(--pri2)">Drop here</strong>`;
+    sl.addEventListener("click", () => {
+      if(!selectedChip) return;
+      assignments[j.n] = selectedChip;
+      sl.querySelector(".picked").textContent = selectedChip;
+      beep(620);
+    });
+    slotCol.appendChild(sl);
+  });
+  document.getElementById("checkMatchBtn").addEventListener("click", () => {
+    let correct = 0;
+    document.querySelectorAll("#slotCol .slot").forEach(sl => {
+      const ans = sl.dataset.ans;
+      if(assignments[ans] === ans){ correct++; sl.style.borderColor="var(--ok)"; sl.style.background="#e7fbf4"; }
+      else { sl.style.borderColor="var(--bad)"; }
+    });
+    if(correct === sample.length){ state.score += 30; beep(990); showFb("fb3", true, "Fantastic! All 5 treasures matched (+30 pts)!"); }
+    else { showFb("fb3", false, `Try Again! Matched ${correct}/${sample.length}. Hint: dentists care for teeth.`); }
+    updateHud();
+  });
+  document.getElementById("hintMatchBtn").addEventListener("click", () => {
+    showFb("fb3", true, "You Can Do It! Tip: an architect designs buildings; a novelist writes books.");
+  });
+
+  // 4. Assessment (varied: completion + error correction + picture ID)
+  const assessBox = document.getElementById("assessBox");
+  assessBox.innerHTML = `
+    <div style="margin-bottom:12px"><strong>1. Sentence completion:</strong> A <input id="a1" placeholder="type job" style="padding:6px;border-radius:8px;border:1.5px solid var(--bd)"> designs buildings.</div>
+    <div style="margin-bottom:12px"><strong>2. Error correction:</strong> Fix "<em>game desiner</em>" → <input id="a2" placeholder="correct spelling" style="padding:6px;border-radius:8px;border:1.5px solid var(--bd)">.</div>
+    <div><strong>3. Clue check:</strong> Who reports news? <select id="a3" style="padding:6px;border-radius:8px;border:1.5px solid var(--bd)"><option value="">Choose...</option><option value="journalist">journalist</option><option value="diver">diver</option></select></div>
+  `;
+  document.getElementById("submitAssessBtn").addEventListener("click", () => {
+    let pts = 0;
+    if(document.getElementById("a1").value.trim().toLowerCase() === "architect") pts++;
+    if(document.getElementById("a2").value.trim().toLowerCase() === "game designer") pts++;
+    if(document.getElementById("a3").value === "journalist") pts++;
+    state.score += pts * 15;
+    showFb("fb4", pts>=2, pts===3 ? "Excellent Work! 3/3 checkpoint mastery (+45 pts)!" : `You scored ${pts}/3. Review the Word Wall and try again!`);
+    updateHud();
+  });
+  document.getElementById("replayAssessBtn").addEventListener("click", () => {
+    ["a1","a2","a3"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("fb4").className = "feedback";
+  });
+
+  // Smartboard tools
+  const names = ["Amina","Fatma","Maryam","Reem","Salma","Huda","Noor","Zainab"];
+  const randQs = [
+    "Which job uses underwater equipment?",
+    "Spell 'electric vehicle technician'.",
+    "What does a graphic designer create?"
+  ];
+  function openModal(t, b){ document.getElementById("modalTitle").textContent=t; document.getElementById("modalBody").textContent=b; document.getElementById("modalBg").classList.add("open"); }
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
+  document.getElementById("namePickerBtn").addEventListener("click", () => openModal("🎲 Random Student", names[Math.floor(Math.random()*names.length)] + " — your turn!"));
+  document.getElementById("mysteryBtn").addEventListener("click", () => openModal("🎁 Mystery Challenge", "Describe a job in 1 sentence without saying its name for +15 bonus points!"));
+  document.getElementById("randQBtn").addEventListener("click", () => openModal("❓ Random Question", randQs[Math.floor(Math.random()*randQs.length)]));
+  document.getElementById("soundBtn").addEventListener("click", function(){ state.sound = !state.sound; this.textContent = "🔊 Sound: " + (state.sound?"ON":"OFF"); save(); });
+  document.getElementById("resetBtn").addEventListener("click", () => { localStorage.removeItem(STATE_KEY); location.reload(); });
+  window.addTeam = function(t, pts){ if(t==="A") state.teamA+=pts; else state.teamB+=pts; beep(820); updateHud(); };
+
+  let iv = null;
+  document.getElementById("timerToggleBtn").addEventListener("click", function(){
+    state.running = !state.running;
+    this.textContent = state.running ? "⏸ Pause" : "▶ Timer";
+    if(state.running){
+      iv = setInterval(() => { if(state.sec>0){ state.sec--; updateHud(); } }, 1000);
+    } else clearInterval(iv);
+  });
+
+  updateHud();
+})();
+</script>
+</body>
+</html>
